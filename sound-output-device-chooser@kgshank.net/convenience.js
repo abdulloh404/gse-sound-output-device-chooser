@@ -46,6 +46,17 @@ function getCardCached(card_index) {
     return cards ? cards[card_index] : undefined;
 }
 
+function isDeviceCardOff(uidevice) {
+    if (!cards || !uidevice || !uidevice.origin || !uidevice.port_name) {
+        return false;
+    }
+
+    let matches = Object.values(cards).filter(card =>
+        (card.card_description == uidevice.origin || card.name == uidevice.origin)
+        && card.ports.some(port => port.name == uidevice.port_name && port.human_name == uidevice.description));
+    return matches.length == 1 && matches[0].active_profile == "off";
+}
+
 function getProfilesCached(control, uidevice) {
     if (!control || !uidevice) {
         return [];
@@ -554,6 +565,9 @@ function _parsePactlOutput(out) {
         }
         else if (line.match(/^\t*Profiles:$/)) {
             parseSection = "PROFILES";
+        }
+        else if ((matches = /^\t*Active Profile:\s+(\S+)\s*$/.exec(line)) && parsedCards[cardIndex]) {
+            parsedCards[cardIndex].active_profile = matches[1];
         }
         else if (line.match(/^\t*Ports:$/)) {
             parseSection = "PORTS";

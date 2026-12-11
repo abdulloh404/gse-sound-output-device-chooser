@@ -1058,6 +1058,10 @@ var SoundDeviceChooserBase = class SoundDeviceChooserBase {
     }
 
     _canShowDevice(control, uidevice, obj, defaultValue) {
+        if (this.deviceType == "input" && defaultValue && Lib.isDeviceCardOff(uidevice)) {
+            defaultValue = false;
+        }
+
         if (!uidevice || !this._portsSettings || uidevice.port_name == null
             || uidevice.description == null || (this._activeDeviceId && this._activeDeviceId == uidevice.get_id())) {
             return defaultValue;

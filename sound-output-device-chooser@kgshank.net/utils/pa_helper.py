@@ -104,6 +104,9 @@ class PAHelper():
         card_obj['card_description'] = description.value.decode('utf8') if description else ''
         
         card_obj['name'] = card.name.decode('utf8') if card.name else ''
+        active_profile = card.active_profile2 or card.active_profile
+        active_profile_name = active_profile.contents.name if active_profile else None
+        card_obj['active_profile'] = active_profile_name.decode('utf8') if active_profile_name else ''
         for k in range(0, card.n_profiles):
             if(card.profiles2[k]):
                 profile = card.profiles2[k].contents 
